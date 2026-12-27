@@ -2,10 +2,13 @@
 import { computed, ref, watch, watchEffect } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { getJobs, type JobPage } from '../api'
-import JobFacts from '../components/JobFacts.vue'
+import JobCard from '../components/JobCard.vue'
 import JobFilters from '../components/JobFilters.vue'
+import PageNav from '../components/PageNav.vue'
+import PreferenceButtons from '../components/PreferenceButtons.vue'
 import { parseFilters, toApiParams, toQuery, type Filters } from '../filters'
 import { t } from '../i18n'
+import { totalOffers } from '../sources'
 
 const route = useRoute()
 const router = useRouter()
@@ -38,7 +41,7 @@ watch(
 )
 
 watchEffect(() => {
-  document.title = `BunnyJobs · ${t('tagline')}`
+  document.title = `BunnyJobs · ${t('tagline').replace(/\.$/, '')}`
 })
 
 const applyFilters = (next: Filters) => router.push({ query: toQuery(next) })
@@ -46,74 +49,139 @@ const pageLink = (page: number) => ({ query: toQuery({ ...filters.value, page })
 </script>
 
 <template>
-  <h1 class="visually-hidden">{{ t('tagline') }}</h1>
-  <div class="layout">
+  <header class="card hero">
+    <div class="top">
+      <span class="mark" aria-hidden="true">🐇</span>
+      <div class="title">
+        <h1>BunnyJobs</h1>
+        <p>{{ t('tagline') }}</p>
+      </div>
+      <div class="side">
+        <PreferenceButtons />
+        <p v-if="totalOffers" class="total">
+          <strong>{{ totalOffers }}</strong> {{ t('offers') }}
+        </p>
+      </div>
+    </div>
     <JobFilters :filters="filters" @change="applyFilters" />
+  </header>
 
-    <section :aria-busy="loading">
-      <p class="status" role="status">
-        <template v-if="loading && !result">{{ t('loading') }}</template>
-        <template v-else-if="result && !failed">
-          {{ result.totalItems === 1 ? t('oneResult') : t('results', { count: result.totalItems }) }}
-        </template>
-      </p>
-
-      <div v-if="failed" class="notice" role="alert">
-        <p>{{ t('error') }}</p>
-        <button type="button" class="button" @click="attempt++">{{ t('retry') }}</button>
-      </div>
-
-      <div v-else-if="result && !result.items.length" class="notice">
-        <p>{{ t('empty') }}</p>
-        <p class="hint">{{ t('emptyHint') }}</p>
-      </div>
-
-      <template v-else-if="result">
-        <ol class="jobs" :class="{ loading }">
-          <li v-for="job in result.items" :key="job.id">
-            <article>
-              <h2>
-                <RouterLink :to="{ name: 'job', params: { id: job.id } }">{{ job.title }}</RouterLink>
-              </h2>
-              <p class="company">{{ job.company }}</p>
-              <JobFacts :job="job" />
-            </article>
-          </li>
-        </ol>
-
-        <nav v-if="result.totalPages > 1" class="pages" :aria-label="t('pages')">
-          <RouterLink v-if="result.page > 1" class="button" :to="pageLink(result.page - 1)">
-            {{ t('previous') }}
-          </RouterLink>
-          <span>{{ t('pageOf', { page: result.page, total: result.totalPages }) }}</span>
-          <RouterLink v-if="result.page < result.totalPages" class="button" :to="pageLink(result.page + 1)">
-            {{ t('next') }}
-          </RouterLink>
-        </nav>
+  <section :aria-busy="loading">
+    <p class="status" role="status">
+      <template v-if="loading && !result">{{ t('loading') }}</template>
+      <template v-else-if="result && !failed">
+        <strong>{{ result.totalItems === 1 ? t('oneResult') : t('results', { count: result.totalItems }) }}</strong>
+        <span v-if="result.totalPages > 1">{{ t('pageOf', { page: result.page, total: result.totalPages }) }}</span>
       </template>
-    </section>
-  </div>
+    </p>
+
+    <div v-if="failed" class="empty-state" role="alert">
+      <p>{{ t('error') }}</p>
+      <button type="button" class="pill is-active" @click="attempt++">{{ t('retry') }}</button>
+    </div>
+
+    <div v-else-if="result && !result.items.length" class="empty-state">
+      <p>{{ t('empty') }}</p>
+      <RouterLink class="pill is-active" to="/">{{ t('showAll') }}</RouterLink>
+    </div>
+
+    <template v-else-if="result">
+      <ol class="jobs" :class="{ loading }">
+        <li v-for="job in result.items" :key="job.id"><JobCard :job="job" /></li>
+      </ol>
+      <PageNav v-if="result.totalPages > 1" :page="result.page" :total="result.totalPages" :link="pageLink" />
+    </template>
+  </section>
 </template>
 
 <style scoped>
-.layout {
+.hero {
+  padding: 1.5rem;
+  border-radius: 18px;
+}
+
+.top {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.95rem;
+}
+
+.mark {
   display: grid;
-  grid-template-columns: 16rem minmax(0, 1fr);
-  gap: 2.5rem;
+  flex: none;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--accent-soft);
+  font-size: 1.6rem;
+}
+
+.title {
+  flex: 1;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.title p {
+  margin: 0.3rem 0 0;
+  color: var(--ink-muted);
+  font-size: 0.94rem;
+}
+
+.side {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.total {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.84rem;
+  text-align: right;
+}
+
+.total strong {
+  display: block;
+  color: var(--accent);
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.side .total {
+  order: -1;
 }
 
 .status {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
   min-height: 1.5rem;
-  margin: 0 0 0.75rem;
-  font-weight: 650;
+  margin: 1.25rem 0 0.85rem;
+  padding: 0 0.15rem;
+  color: var(--ink-muted);
+  font-size: 0.9rem;
+}
+
+.status strong {
+  color: var(--ink);
 }
 
 .jobs {
+  display: grid;
+  gap: 0.95rem;
   margin: 0;
   padding: 0;
-  border: 1px solid var(--line);
-  border-radius: 0.5rem;
-  background: var(--surface);
   list-style: none;
   transition: opacity 0.15s;
 }
@@ -122,52 +190,22 @@ const pageLink = (page: number) => ({ query: toQuery({ ...filters.value, page })
   opacity: 0.55;
 }
 
-.jobs li {
-  padding: 1.25rem;
-}
+@media (max-width: 600px) {
+  .hero {
+    padding: 1.1rem;
+  }
 
-.jobs li + li {
-  border-top: 1px solid var(--line);
-}
+  .top {
+    flex-wrap: wrap;
+  }
 
-h2 {
-  margin: 0;
-  font-size: 1.125rem;
-  line-height: 1.35;
-}
+  .side {
+    justify-content: space-between;
+    width: 100%;
+  }
 
-h2 a {
-  color: var(--ink);
-  text-decoration: none;
-}
-
-h2 a:hover {
-  color: var(--accent);
-  text-decoration: underline;
-}
-
-.company {
-  margin: 0.125rem 0 0;
-  color: var(--muted);
-}
-
-.pages {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  margin-top: 1.5rem;
-}
-
-.hint {
-  color: var(--muted);
-}
-
-@media (max-width: 56rem) {
-  .layout {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.25rem;
+  .total strong {
+    display: inline;
   }
 }
 </style>

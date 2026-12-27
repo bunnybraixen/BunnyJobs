@@ -3,8 +3,8 @@ import { t } from '../i18n'
 </script>
 
 <template>
-  <div class="notice">
+  <div class="empty-state">
     <p>{{ t('pageNotFound') }}</p>
-    <RouterLink class="button" to="/">{{ t('back') }}</RouterLink>
+    <RouterLink class="pill is-active" to="/">{{ t('back') }}</RouterLink>
   </div>
 </template>

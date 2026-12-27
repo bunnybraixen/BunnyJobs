@@ -1,7 +1,8 @@
 import { ref, watchEffect } from 'vue'
 
 const es = {
-  tagline: 'Empleos tech en Chile y remotos',
+  tagline: 'Empleos tech en Chile y remotos, reunidos en un solo lugar.',
+  offers: 'ofertas',
   switchLanguage: 'Switch to English',
   useDark: 'Usar modo oscuro',
   useLight: 'Usar modo claro',
@@ -10,7 +11,7 @@ const es = {
 
   filters: 'Filtros',
   search: 'Buscar',
-  searchHint: 'Cargo, empresa o tecnología',
+  searchHint: 'Buscar por cargo, empresa o tecnología',
   seniority: 'Seniority',
   workMode: 'Modalidad',
   technology: 'Tecnología',
@@ -18,6 +19,7 @@ const es = {
   minSalary: 'Sueldo mínimo (USD al mes)',
   minSalaryHint: 'Oculta las ofertas sin sueldo publicado',
   clear: 'Limpiar filtros',
+  clearSearch: 'Limpiar búsqueda',
 
   'seniority.NoExperience': 'Sin experiencia',
   'seniority.Junior': 'Junior',
@@ -38,18 +40,19 @@ const es = {
   results: '{count} ofertas',
   oneResult: '1 oferta',
   empty: 'Ninguna oferta coincide con estos filtros.',
-  emptyHint: 'Prueba quitando alguno o buscando otra tecnología.',
+  showAll: 'Ver todas',
   noSalary: 'Sueldo no publicado',
   perMonth: '{amount} al mes',
-  published: 'Publicada el {date}',
   source: 'Fuente:',
   pages: 'Páginas',
+  page: 'Página {page}',
   previous: 'Anterior',
   next: 'Siguiente',
   pageOf: 'Página {page} de {total}',
 
   back: 'Volver a las ofertas',
   apply: 'Ver y postular en {source}',
+  description: 'Descripción',
   notFound: 'Esta oferta ya no está disponible.',
   pageNotFound: 'Esta página no existe.',
 }
@@ -58,7 +61,8 @@ export type MessageKey = keyof typeof es
 
 // Record obliga a traducir todas las claves: si falta una, no compila.
 const en: Record<MessageKey, string> = {
-  tagline: 'Tech jobs in Chile and remote',
+  tagline: 'Tech jobs in Chile and remote, all in one place.',
+  offers: 'jobs',
   switchLanguage: 'Cambiar a español',
   useDark: 'Use dark mode',
   useLight: 'Use light mode',
@@ -67,7 +71,7 @@ const en: Record<MessageKey, string> = {
 
   filters: 'Filters',
   search: 'Search',
-  searchHint: 'Title, company or technology',
+  searchHint: 'Search by title, company or technology',
   seniority: 'Seniority',
   workMode: 'Work mode',
   technology: 'Technology',
@@ -75,6 +79,7 @@ const en: Record<MessageKey, string> = {
   minSalary: 'Minimum salary (USD per month)',
   minSalaryHint: 'Hides jobs without a published salary',
   clear: 'Clear filters',
+  clearSearch: 'Clear search',
 
   'seniority.NoExperience': 'No experience',
   'seniority.Junior': 'Junior',
@@ -95,18 +100,19 @@ const en: Record<MessageKey, string> = {
   results: '{count} jobs',
   oneResult: '1 job',
   empty: 'No jobs match these filters.',
-  emptyHint: 'Try removing one or searching for another technology.',
+  showAll: 'Show all',
   noSalary: 'Salary not published',
   perMonth: '{amount} per month',
-  published: 'Posted on {date}',
   source: 'Source:',
   pages: 'Pages',
+  page: 'Page {page}',
   previous: 'Previous',
   next: 'Next',
   pageOf: 'Page {page} of {total}',
 
   back: 'Back to jobs',
   apply: 'View and apply on {source}',
+  description: 'Description',
   notFound: 'This job is no longer available.',
   pageNotFound: 'This page does not exist.',
 }

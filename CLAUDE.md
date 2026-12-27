@@ -62,6 +62,8 @@ dotnet ef migrations add NombreDelCambio -p src/BunnyJobs.Infrastructure -s src/
 - Frontend: la URL guarda los filtros con los mismos nombres que la API, y Vite
   redirige `/api` a la API, así que no hay CORS. Los textos van en `src/i18n.ts`,
   en español e inglés; los colores, en las variables de `src/style.css`.
+- El diseño sigue el de BunnyHub (https://github.com/bunnybraixen/bunnyhub):
+  una columna, tarjetas y píldoras, violeta en claro y dorado en oscuro.
 - Solo se marcan ofertas inactivas si la sincronización terminó completa y sin errores.
 - No usar MediatR, CQRS, microservicios ni repositorios genéricos.
 

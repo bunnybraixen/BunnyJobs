@@ -37,6 +37,7 @@ export interface JobPage {
 export interface SourceStatus {
   name: string
   lastSucceededAt: string | null
+  offerCount: number
 }
 
 export class ApiError extends Error {

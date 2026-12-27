@@ -2,7 +2,8 @@
 import { ref, watch, watchEffect } from 'vue'
 import { useRouter } from 'vue-router'
 import { ApiError, getJob, type JobDetail } from '../api'
-import JobFacts from '../components/JobFacts.vue'
+import JobCard from '../components/JobCard.vue'
+import PreferenceButtons from '../components/PreferenceButtons.vue'
 import { t } from '../i18n'
 
 const props = defineProps<{ id: string }>()
@@ -42,71 +43,84 @@ function goBack() {
 </script>
 
 <template>
-  <button type="button" class="button" @click="goBack">← {{ t('back') }}</button>
+  <div class="topbar">
+    <button type="button" class="pill" @click="goBack">← {{ t('back') }}</button>
+    <RouterLink to="/" class="pill brand"><span aria-hidden="true">🐇</span> BunnyJobs</RouterLink>
+    <PreferenceButtons />
+  </div>
 
-  <div v-if="problem" class="notice" role="alert">
+  <div v-if="problem" class="empty-state" role="alert">
     <p>{{ t(problem) }}</p>
-    <button v-if="problem === 'error'" type="button" class="button" @click="attempt++">{{ t('retry') }}</button>
+    <button v-if="problem === 'error'" type="button" class="pill is-active" @click="attempt++">
+      {{ t('retry') }}
+    </button>
   </div>
 
   <p v-else-if="!job" role="status">{{ t('loading') }}</p>
 
-  <article v-else>
-    <h1>{{ job.title }}</h1>
-    <p class="company">{{ job.company }}</p>
-    <JobFacts :job="job" />
-    <a class="button primary" :href="job.originalUrl" target="_blank" rel="noopener">
-      {{ t('apply', { source: job.source }) }} ↗
-    </a>
+  <template v-else>
+    <JobCard :job="job" detail>
+      <a class="pill is-active apply" :href="job.originalUrl" target="_blank" rel="noopener">
+        {{ t('apply', { source: job.source }) }} ↗
+      </a>
+    </JobCard>
     <!-- v-html no limpia nada: es seguro porque el Worker ya sanitizó este HTML. -->
-    <div class="description" v-html="job.description"></div>
-  </article>
+    <section class="card description" :aria-label="t('description')" v-html="job.description"></section>
+  </template>
 </template>
 
 <style scoped>
-article {
-  max-width: 46rem;
-  margin-top: 1.5rem;
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
 }
 
-h1 {
-  margin: 0;
-  font-size: clamp(1.5rem, 4vw, 2.125rem);
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
+.brand {
+  margin-left: auto;
 }
 
-.company {
-  margin: 0.25rem 0 0;
-  color: var(--muted);
-  font-size: 1.125rem;
-}
-
-.primary {
-  margin-top: 1.25rem;
+.apply {
+  margin-top: 1rem;
 }
 
 .description {
-  margin-top: 2rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--line);
+  margin-top: 1.35rem;
+  padding: 1.4rem;
+  font-size: 0.95rem;
+  line-height: 1.62;
   overflow-wrap: anywhere;
 }
 
 /* :deep alcanza el HTML insertado con v-html, que no recibe los estilos "scoped". */
+.description :deep(> :first-child) {
+  margin-top: 0;
+}
+
 .description :deep(h2),
 .description :deep(h3),
 .description :deep(h4) {
-  margin: 1.75rem 0 0.5rem;
-  font-size: 1.125rem;
+  margin: 1.6rem 0 0.5rem;
+  font-size: 1.12rem;
+  letter-spacing: -0.015em;
 }
 
 .description :deep(li) {
   margin-bottom: 0.25rem;
 }
 
+.description :deep(a) {
+  color: var(--accent);
+}
+
 .description :deep(pre) {
   white-space: pre-wrap;
+}
+
+@media (max-width: 600px) {
+  .brand {
+    display: none;
+  }
 }
 </style>
