@@ -12,6 +12,8 @@ public class PostgresFixture : IAsyncLifetime
 {
     private readonly PostgreSqlContainer _container = new PostgreSqlBuilder("postgres:17-alpine").Build();
 
+    protected string ConnectionString => _container.GetConnectionString();
+
     public async Task InitializeAsync()
     {
         await _container.StartAsync();
@@ -21,7 +23,7 @@ public class PostgresFixture : IAsyncLifetime
 
     public BunnyJobsDbContext CreateDbContext() =>
         new(new DbContextOptionsBuilder<BunnyJobsDbContext>()
-            .UseNpgsql(_container.GetConnectionString())
+            .UseNpgsql(ConnectionString)
             .Options);
 
     public Task DisposeAsync() => _container.DisposeAsync().AsTask();

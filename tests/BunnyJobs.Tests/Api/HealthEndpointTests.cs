@@ -2,7 +2,7 @@ using System.Net;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 
-namespace BunnyJobs.Tests;
+namespace BunnyJobs.Tests.Api;
 
 // WebApplicationFactory levanta la API en memoria, como el TestClient de FastAPI.
 public class HealthEndpointTests(WebApplicationFactory<Program> factory)

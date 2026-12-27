@@ -4,7 +4,7 @@ Agregador de empleos tech: reúne ofertas de varias fuentes en un solo formato
 para buscarlas y filtrarlas. Es un proyecto de portafolio: preferir código
 simple y claro, fácil de defender en una entrevista.
 
-**Estado:** etapa 4 de 7 de la v0.1 (sincronización periódica).
+**Estado:** etapa 5 de 7 de la v0.1 (API).
 
 ## Comandos
 
@@ -47,6 +47,9 @@ dotnet ef migrations add NombreDelCambio -p src/BunnyJobs.Infrastructure -s src/
 - `JobSynchronizer` sincroniza una fuente en una sola transacción; `SyncWorker`
   las recorre al iniciar y cada `Sync:Interval` (6 horas; máximo 12).
 - Al agregar un campo a `JobOffer`, incluirlo también en `UpdateFrom`.
+- API: `GET /api/jobs`, `GET /api/jobs/{id}` y `GET /api/sources`. Toda consulta
+  de ofertas pasa por `WhereVisible`, que oculta las inactivas y las no vistas
+  en 24 horas.
 - Solo se marcan ofertas inactivas si la sincronización terminó completa y sin errores.
 - No usar MediatR, CQRS, microservicios ni repositorios genéricos.
 

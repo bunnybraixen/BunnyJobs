@@ -23,6 +23,9 @@ public static class DependencyInjection
                 "Falta la variable de entorno ConnectionStrings__BunnyJobs. Revisa .env.example.");
         }
 
+        // Se inyecta el reloj para poder controlarlo en los tests.
+        services.AddSingleton(TimeProvider.System);
+
         return services.AddDbContext<BunnyJobsDbContext>(options => options.UseNpgsql(connectionString));
     }
 
@@ -56,7 +59,6 @@ public static class DependencyInjection
                 resilience.CircuitBreaker.SamplingDuration = TimeSpan.FromSeconds(60);
             });
 
-        services.AddSingleton(TimeProvider.System);
         services.AddScoped<JobSynchronizer>();
         services.AddTransient<IJobSource>(provider => provider.GetRequiredService<GetOnBoardSource>());
 

@@ -6,6 +6,7 @@
 
   <ItemGroup>
     <PackageReference Include="HtmlSanitizer" Version="11.0.103" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="10.0.16" />
     <PackageReference Include="Microsoft.Extensions.Http.Resilience" Version="10.11.1" />
     <PackageReference Include="Microsoft.Extensions.Options.DataAnnotations" Version="10.0.16" />
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.4" />
