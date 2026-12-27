@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\BunnyJobs.Core\BunnyJobs.Core.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.16" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\BunnyJobs.Core\BunnyJobs.Core.csproj" />
+    <ProjectReference Include="..\BunnyJobs.Infrastructure\BunnyJobs.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

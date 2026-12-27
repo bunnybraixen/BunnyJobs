@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/BunnyJobs.Api/BunnyJobs.Api.csproj" />
+    <Project Path="src/BunnyJobs.Core/BunnyJobs.Core.csproj" />
+    <Project Path="src/BunnyJobs.Infrastructure/BunnyJobs.Infrastructure.csproj" />
+    <Project Path="src/BunnyJobs.Worker/BunnyJobs.Worker.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/BunnyJobs.Tests/BunnyJobs.Tests.csproj" />
+  </Folder>
+</Solution>
