@@ -43,4 +43,25 @@ public class JobOffer
     public DateTimeOffset FirstSeenAt { get; set; }
     public DateTimeOffset LastSeenAt { get; set; }
     public bool IsActive { get; set; } = true;
+
+    /// <summary>
+    /// Copia los datos que publica la fuente. No cambia la identidad de la oferta
+    /// ni los datos que asigna la sincronización.
+    /// </summary>
+    public void UpdateFrom(JobOffer published)
+    {
+        Title = published.Title;
+        Company = published.Company;
+        Location = published.Location;
+        WorkMode = published.WorkMode;
+        EmploymentType = published.EmploymentType;
+        Seniority = published.Seniority;
+        SalaryMin = published.SalaryMin;
+        SalaryMax = published.SalaryMax;
+        SalaryCurrency = published.SalaryCurrency;
+        Technologies = published.Technologies;
+        Description = published.Description;
+        OriginalUrl = published.OriginalUrl;
+        PublishedAt = published.PublishedAt;
+    }
 }

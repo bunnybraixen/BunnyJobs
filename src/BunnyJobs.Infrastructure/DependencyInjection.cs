@@ -1,6 +1,7 @@
 using BunnyJobs.Core.Sources;
 using BunnyJobs.Infrastructure.Persistence;
 using BunnyJobs.Infrastructure.Sources.GetOnBoard;
+using BunnyJobs.Infrastructure.Sync;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -25,7 +26,7 @@ public static class DependencyInjection
         return services.AddDbContext<BunnyJobsDbContext>(options => options.UseNpgsql(connectionString));
     }
 
-    /// <summary>Registra las fuentes de empleo. Solo lo usa el Worker.</summary>
+    /// <summary>Registra las fuentes de empleo y su sincronización. Solo lo usa el Worker.</summary>
     public static IServiceCollection AddJobSources(
         this IServiceCollection services, IConfiguration configuration)
     {
@@ -55,6 +56,8 @@ public static class DependencyInjection
                 resilience.CircuitBreaker.SamplingDuration = TimeSpan.FromSeconds(60);
             });
 
+        services.AddSingleton(TimeProvider.System);
+        services.AddScoped<JobSynchronizer>();
         services.AddTransient<IJobSource>(provider => provider.GetRequiredService<GetOnBoardSource>());
 
         return services;

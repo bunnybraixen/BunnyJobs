@@ -7,8 +7,6 @@ namespace BunnyJobs.Tests.Persistence;
 
 public class BunnyJobsDbContextTests(PostgresFixture postgres) : IClassFixture<PostgresFixture>
 {
-    private static readonly DateTimeOffset Now = new(2026, 1, 15, 12, 0, 0, TimeSpan.Zero);
-
     [Fact]
     public void Las_migraciones_estan_al_dia_con_el_modelo()
     {
@@ -20,7 +18,7 @@ public class BunnyJobsDbContextTests(PostgresFixture postgres) : IClassFixture<P
     [Fact]
     public async Task Guarda_y_lee_una_oferta_completa()
     {
-        var offer = CreateOffer("fuente-a", "completa");
+        var offer = TestOffers.Create("fuente-a", "completa");
         offer.Location = "Santiago, Chile";
         offer.WorkMode = WorkMode.Hybrid;
         offer.EmploymentType = EmploymentType.FullTime;
@@ -41,7 +39,7 @@ public class BunnyJobsDbContextTests(PostgresFixture postgres) : IClassFixture<P
     [Fact]
     public async Task Los_datos_opcionales_pueden_faltar()
     {
-        var offer = CreateOffer("fuente-a", "minima");
+        var offer = TestOffers.Create("fuente-a", "minima");
         await SaveAsync(offer);
 
         await using var db = postgres.CreateDbContext();
@@ -56,10 +54,10 @@ public class BunnyJobsDbContextTests(PostgresFixture postgres) : IClassFixture<P
     [Fact]
     public async Task Rechaza_la_misma_oferta_dos_veces()
     {
-        await SaveAsync(CreateOffer("fuente-a", "repetida"));
+        await SaveAsync(TestOffers.Create("fuente-a", "repetida"));
 
         var error = await Assert.ThrowsAsync<DbUpdateException>(
-            () => SaveAsync(CreateOffer("fuente-a", "repetida")));
+            () => SaveAsync(TestOffers.Create("fuente-a", "repetida")));
 
         var postgresError = Assert.IsType<PostgresException>(error.InnerException);
         Assert.Equal(PostgresErrorCodes.UniqueViolation, postgresError.SqlState);
@@ -68,8 +66,8 @@ public class BunnyJobsDbContextTests(PostgresFixture postgres) : IClassFixture<P
     [Fact]
     public async Task Dos_fuentes_pueden_usar_el_mismo_id_externo()
     {
-        await SaveAsync(CreateOffer("fuente-a", "compartido"));
-        await SaveAsync(CreateOffer("fuente-b", "compartido"));
+        await SaveAsync(TestOffers.Create("fuente-a", "compartido"));
+        await SaveAsync(TestOffers.Create("fuente-b", "compartido"));
 
         await using var db = postgres.CreateDbContext();
         Assert.Equal(2, await db.JobOffers.CountAsync(o => o.ExternalId == "compartido"));
@@ -82,9 +80,9 @@ public class BunnyJobsDbContextTests(PostgresFixture postgres) : IClassFixture<P
         {
             Source = "fuente-a",
             Status = SyncStatus.Failed,
-            StartedAt = Now,
-            FinishedAt = Now.AddMinutes(1),
-            LastSucceededAt = Now.AddHours(-6),
+            StartedAt = TestOffers.Now,
+            FinishedAt = TestOffers.Now.AddMinutes(1),
+            LastSucceededAt = TestOffers.Now.AddHours(-6),
             OfferCount = 42,
             Error = "Tiempo de espera agotado"
         };
@@ -102,17 +100,4 @@ public class BunnyJobsDbContextTests(PostgresFixture postgres) : IClassFixture<P
         db.Add(entity);
         await db.SaveChangesAsync();
     }
-
-    private static JobOffer CreateOffer(string source, string externalId) => new()
-    {
-        Source = source,
-        ExternalId = externalId,
-        Title = "Desarrollador/a .NET",
-        Company = "Empresa Ficticia",
-        Description = "<p>Descripción de prueba</p>",
-        OriginalUrl = $"https://example.com/jobs/{externalId}",
-        PublishedAt = Now,
-        FirstSeenAt = Now,
-        LastSeenAt = Now
-    };
 }

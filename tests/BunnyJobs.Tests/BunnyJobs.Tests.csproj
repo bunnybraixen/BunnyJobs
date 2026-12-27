@@ -18,6 +18,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\BunnyJobs.Api\BunnyJobs.Api.csproj" />
+    <ProjectReference Include="..\..\src\BunnyJobs.Worker\BunnyJobs.Worker.csproj" />
   </ItemGroup>
 
   <ItemGroup>

@@ -1,12 +1,46 @@
+using BunnyJobs.Core.Sources;
+using BunnyJobs.Infrastructure.Sync;
+using Microsoft.Extensions.Options;
+
 namespace BunnyJobs.Worker;
 
-/// <summary>Proceso en segundo plano que sincronizará las fuentes de empleo.</summary>
-public class SyncWorker(ILogger<SyncWorker> logger) : BackgroundService
+/// <summary>Sincroniza todas las fuentes al iniciar y luego cada cierto intervalo.</summary>
+public class SyncWorker(
+    IServiceScopeFactory scopeFactory,
+    IOptions<SyncOptions> options,
+    ILogger<SyncWorker> logger) : BackgroundService
 {
-    protected override Task ExecuteAsync(CancellationToken stoppingToken)
+    protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
-        // La sincronización periódica se implementa en la etapa 4.
-        logger.LogInformation("Worker iniciado; todavía no hay fuentes configuradas");
-        return Task.CompletedTask;
+        using var timer = new PeriodicTimer(options.Value.Interval);
+        do
+        {
+            await SyncAllAsync(stoppingToken);
+            logger.LogInformation("Próxima sincronización en {Interval}", options.Value.Interval);
+        }
+        while (await timer.WaitForNextTickAsync(stoppingToken));
+    }
+
+    public async Task SyncAllAsync(CancellationToken ct)
+    {
+        // El Worker vive todo el tiempo, pero un DbContext debe durar poco. Un scope
+        // equivale a una petición HTTP: al cerrarse libera los servicios que creó.
+        await using var scope = scopeFactory.CreateAsyncScope();
+
+        foreach (var source in scope.ServiceProvider.GetServices<IJobSource>())
+        {
+            await using var sourceScope = scopeFactory.CreateAsyncScope();
+            var synchronizer = sourceScope.ServiceProvider.GetRequiredService<JobSynchronizer>();
+
+            try
+            {
+                await synchronizer.SyncAsync(source, ct);
+            }
+            // Por ejemplo, si no hay conexión con la base. Sin esto se detendría el Worker.
+            catch (Exception exception) when (!ct.IsCancellationRequested)
+            {
+                logger.LogError(exception, "{Source}: no se pudo registrar la sincronización", source.Name);
+            }
+        }
     }
 }
