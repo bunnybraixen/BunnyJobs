@@ -4,7 +4,7 @@ Agregador de empleos tech: reúne ofertas de varias fuentes en un solo formato
 para buscarlas y filtrarlas. Es un proyecto de portafolio: preferir código
 simple y claro, fácil de defender en una entrevista.
 
-**Estado:** etapa 5 de 7 de la v0.1 (API).
+**Estado:** etapa 6 de 7 de la v0.1 (frontend).
 
 ## Comandos
 
@@ -18,6 +18,12 @@ dotnet build
 dotnet test                               # necesita Docker en ejecución
 dotnet run --project src/BunnyJobs.Api    # http://localhost:5176/health
 dotnet run --project src/BunnyJobs.Worker
+
+cd web
+npm ci                                    # la primera vez
+npm run dev                               # http://localhost:5173; necesita la API
+npm run build                             # revisa los tipos y compila
+npm test                                  # Vitest
 ```
 
 Un solo test: `dotnet test --filter "FullyQualifiedName~HealthEndpointTests"`
@@ -37,7 +43,7 @@ dotnet ef migrations add NombreDelCambio -p src/BunnyJobs.Infrastructure -s src/
 | `src/BunnyJobs.Api` | API HTTP | Core, Infrastructure |
 | `src/BunnyJobs.Worker` | Sincronización periódica | Core, Infrastructure |
 | `tests/BunnyJobs.Tests` | Tests con xUnit | los proyectos que prueba |
-| `web/` (etapa 6) | Vue 3 + TypeScript + Vite | la API |
+| `web/` | Vue 3 + TypeScript + Vite | la API |
 
 - Cada fuente es un adaptador que implementa `IJobSource`, en
   `Infrastructure/Sources/<Fuente>/`, y se registra en `AddJobSources`.
@@ -50,6 +56,9 @@ dotnet ef migrations add NombreDelCambio -p src/BunnyJobs.Infrastructure -s src/
 - API: `GET /api/jobs`, `GET /api/jobs/{id}` y `GET /api/sources`. Toda consulta
   de ofertas pasa por `WhereVisible`, que oculta las inactivas y las no vistas
   en 24 horas.
+- Frontend: la URL guarda los filtros con los mismos nombres que la API, y Vite
+  redirige `/api` a la API, así que no hay CORS. Los textos van en `src/i18n.ts`,
+  en español e inglés; los colores, en las variables de `src/style.css`.
 - Solo se marcan ofertas inactivas si la sincronización terminó completa y sin errores.
 - No usar MediatR, CQRS, microservicios ni repositorios genéricos.
 
