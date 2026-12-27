@@ -1,0 +1,207 @@
+{
+  "data": [
+    {
+      "id": "dev-junior-ficticia",
+      "type": "job",
+      "attributes": {
+        "title": "Desarrollador/a .NET Junior",
+        "description_headline": "Requisitos",
+        "description": "<p>Conocer C# y SQL.</p>",
+        "projects": "<p>Empresa Ficticia crea software de prueba.</p>",
+        "functions_headline": "Funciones",
+        "functions": "<ul><li>Desarrollar APIs</li></ul>",
+        "benefits_headline": null,
+        "benefits": "",
+        "desirable_headline": null,
+        "desirable": "",
+        "remote": false,
+        "remote_modality": "hybrid",
+        "remote_zone": null,
+        "countries": [
+          "Chile"
+        ],
+        "lang": "lang_not_specified",
+        "category_name": "Programación",
+        "perks": [],
+        "min_salary": 1000,
+        "max_salary": 1500,
+        "published_at": 1767268800,
+        "response_time_in_days": {
+          "min": null,
+          "max": null
+        },
+        "applications_count": 0,
+        "location_regions": {
+          "data": []
+        },
+        "location_tenants": {
+          "data": []
+        },
+        "location_cities": {
+          "data": [
+            {
+              "id": "1",
+              "type": "tenant_city",
+              "attributes": {
+                "name": "Santiago",
+                "country": "Chile"
+              }
+            }
+          ]
+        },
+        "modality": {
+          "data": {
+            "id": "1",
+            "type": "modality",
+            "attributes": {
+              "name": "Full time",
+              "locale_key": "full_time"
+            }
+          }
+        },
+        "seniority": {
+          "data": {
+            "id": "2",
+            "type": "seniority",
+            "attributes": {
+              "name": "Junior",
+              "locale_key": "junior"
+            }
+          }
+        },
+        "tags": {
+          "data": [
+            {
+              "id": "1",
+              "type": "tag",
+              "attributes": {
+                "name": "C#",
+                "keywords": null
+              }
+            },
+            {
+              "id": "2",
+              "type": "tag",
+              "attributes": {
+                "name": "PostgreSQL",
+                "keywords": "postgres"
+              }
+            }
+          ]
+        },
+        "company": {
+          "data": {
+            "id": "1",
+            "type": "company",
+            "attributes": {
+              "name": "Empresa Ficticia",
+              "country": "Chile"
+            }
+          }
+        }
+      },
+      "links": {
+        "public_url": "https://www.getonbrd.com/jobs/dev-junior-ficticia"
+      }
+    },
+    {
+      "id": "remoto-regional-ficticia",
+      "type": "job",
+      "attributes": {
+        "title": "Backend Senior",
+        "description_headline": "Requisitos",
+        "description": "<p>Conocer C# y SQL.</p>",
+        "projects": "<p>Empresa Ficticia crea software de prueba.</p>",
+        "functions_headline": "Funciones",
+        "functions": "<ul><li>Desarrollar APIs</li></ul>",
+        "benefits_headline": null,
+        "benefits": "",
+        "desirable_headline": null,
+        "desirable": "",
+        "remote": true,
+        "remote_modality": "remote_local",
+        "remote_zone": null,
+        "countries": [
+          "Remoto"
+        ],
+        "lang": "lang_not_specified",
+        "category_name": "Programación",
+        "perks": [],
+        "min_salary": null,
+        "max_salary": null,
+        "published_at": 1767268800,
+        "response_time_in_days": {
+          "min": null,
+          "max": null
+        },
+        "applications_count": 0,
+        "location_regions": {
+          "data": [
+            {
+              "id": "1",
+              "type": "region",
+              "attributes": {
+                "name": "Sudamérica"
+              }
+            }
+          ]
+        },
+        "location_tenants": {
+          "data": [
+            {
+              "id": "1",
+              "type": "tenant",
+              "attributes": {
+                "name": "México"
+              }
+            }
+          ]
+        },
+        "location_cities": {
+          "data": []
+        },
+        "modality": {
+          "data": {
+            "id": "9",
+            "type": "modality",
+            "attributes": {
+              "name": "freelance",
+              "locale_key": "freelance"
+            }
+          }
+        },
+        "seniority": {
+          "data": {
+            "id": "9",
+            "type": "seniority",
+            "attributes": {
+              "name": "senior",
+              "locale_key": "senior"
+            }
+          }
+        },
+        "tags": {
+          "data": []
+        },
+        "company": {
+          "data": {
+            "id": "1",
+            "type": "company",
+            "attributes": {
+              "name": "Empresa Ficticia",
+              "country": "Chile"
+            }
+          }
+        }
+      },
+      "links": {
+        "public_url": "https://www.getonbrd.com/jobs/remoto-regional-ficticia"
+      }
+    }
+  ],
+  "meta": {
+    "page": 1,
+    "per_page": 120,
+    "total_pages": 2
+  }
+}

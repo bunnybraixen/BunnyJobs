@@ -4,7 +4,7 @@ Agregador de empleos tech: reúne ofertas de varias fuentes en un solo formato
 para buscarlas y filtrarlas. Es un proyecto de portafolio: preferir código
 simple y claro, fácil de defender en una entrevista.
 
-**Estado:** etapa 2 de 7 de la v0.1 (modelo y base de datos).
+**Estado:** etapa 3 de 7 de la v0.1 (adaptador de Get on Board).
 
 ## Comandos
 
@@ -39,7 +39,10 @@ dotnet ef migrations add NombreDelCambio -p src/BunnyJobs.Infrastructure -s src/
 | `tests/BunnyJobs.Tests` | Tests con xUnit | los proyectos que prueba |
 | `web/` (etapa 6) | Vue 3 + TypeScript + Vite | la API |
 
-- Cada fuente es un adaptador que implementa `IJobSource`.
+- Cada fuente es un adaptador que implementa `IJobSource`, en
+  `Infrastructure/Sources/<Fuente>/`, y se registra en `AddJobSources`.
+- Un adaptador devuelve la lista completa o lanza una excepción; nunca una
+  lista parcial. También limpia el HTML con `JobHtmlSanitizer`.
 - Si una fuente falla, se registra el error y las demás siguen.
 - Solo se marcan ofertas inactivas si la sincronización terminó completa y sin errores.
 - No usar MediatR, CQRS, microservicios ni repositorios genéricos.
@@ -64,6 +67,10 @@ dotnet ef migrations add NombreDelCambio -p src/BunnyJobs.Infrastructure -s src/
 - Especificación: https://www.getonbrd.com/doc/openapi.yaml
 - Condiciones: https://www.getonbrd.com/about/tos#public-api-use (sección 7.1)
 - No inventar endpoints ni campos: revisar la especificación.
+- Se usa `GET /api/v0/categories/{id}/jobs`. En ese endpoint `page` y
+  `expand[]` funcionan, pero la especificación solo los describe en general.
+- La API no informa la moneda del sueldo: se infiere USD bruto mensual, que es
+  lo que muestran los avisos del sitio.
 - Límite actual: 20 solicitudes cada 5 segundos por IP; esperar ante un 429.
 - Mostrar "Get on Board" como fuente y enlazar a `public_url`. Se postula allá;
   no recopilar postulaciones, CV ni datos de contacto.

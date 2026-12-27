@@ -1,0 +1,158 @@
+{
+  "data": [
+    {
+      "id": "remoto-global-ficticia",
+      "type": "job",
+      "attributes": {
+        "title": "Practicante QA",
+        "description_headline": "Requisitos",
+        "description": "<p>Conocer C# y SQL.</p>",
+        "projects": "<p>Empresa Ficticia crea software de prueba.</p>",
+        "functions_headline": "Pruebas <img src=x onerror=alert(1)>",
+        "functions": "<p onclick=\"alert(1)\">Probar <a href=\"javascript:alert(1)\">esto</a> y <a href=\"https://example.com\">esto otro</a></p><script>alert(1)</script>",
+        "benefits_headline": null,
+        "benefits": "",
+        "desirable_headline": null,
+        "desirable": "",
+        "remote": true,
+        "remote_modality": "fully_remote",
+        "remote_zone": null,
+        "countries": [
+          "Remoto"
+        ],
+        "lang": "lang_not_specified",
+        "category_name": "Programación",
+        "perks": [],
+        "min_salary": null,
+        "max_salary": null,
+        "published_at": 1767268800,
+        "response_time_in_days": {
+          "min": null,
+          "max": null
+        },
+        "applications_count": 0,
+        "location_regions": {
+          "data": []
+        },
+        "location_tenants": {
+          "data": []
+        },
+        "location_cities": {
+          "data": []
+        },
+        "modality": {
+          "data": {
+            "id": "9",
+            "type": "modality",
+            "attributes": {
+              "name": "internship",
+              "locale_key": "internship"
+            }
+          }
+        },
+        "seniority": {
+          "data": {
+            "id": "9",
+            "type": "seniority",
+            "attributes": {
+              "name": "no_experience",
+              "locale_key": "no_experience"
+            }
+          }
+        },
+        "tags": {
+          "data": []
+        },
+        "company": {
+          "data": {
+            "id": "1",
+            "type": "company",
+            "attributes": {
+              "name": "Empresa Ficticia",
+              "country": "Chile"
+            }
+          }
+        }
+      },
+      "links": {
+        "public_url": "https://www.getonbrd.com/jobs/remoto-global-ficticia"
+      }
+    },
+    {
+      "id": "valores-nuevos-ficticia",
+      "type": "job",
+      "attributes": {
+        "title": "Cargo con valores desconocidos",
+        "description_headline": "Requisitos",
+        "description": "<p>Conocer C# y SQL.</p>",
+        "projects": "<p>Empresa Ficticia crea software de prueba.</p>",
+        "functions_headline": "Funciones",
+        "functions": "<ul><li>Desarrollar APIs</li></ul>",
+        "benefits_headline": null,
+        "benefits": "",
+        "desirable_headline": null,
+        "desirable": "",
+        "remote": false,
+        "remote_modality": "modalidad_nueva",
+        "remote_zone": null,
+        "countries": [
+          "Chile"
+        ],
+        "lang": "lang_not_specified",
+        "category_name": "Programación",
+        "perks": [],
+        "min_salary": null,
+        "max_salary": null,
+        "published_at": 1767268800,
+        "response_time_in_days": {
+          "min": null,
+          "max": null
+        },
+        "applications_count": 0,
+        "location_regions": {
+          "data": []
+        },
+        "location_tenants": {
+          "data": []
+        },
+        "location_cities": {
+          "data": []
+        },
+        "modality": {
+          "data": {
+            "id": "9",
+            "type": "modality",
+            "attributes": {
+              "name": "jornada_nueva",
+              "locale_key": "jornada_nueva"
+            }
+          }
+        },
+        "seniority": {
+          "data": null
+        },
+        "tags": {
+          "data": []
+        },
+        "company": {
+          "data": {
+            "id": "1",
+            "type": "company",
+            "attributes": {
+              "name": "Empresa Ficticia",
+              "country": "Chile"
+            }
+          }
+        }
+      },
+      "links": {
+        "public_url": "https://www.getonbrd.com/jobs/valores-nuevos-ficticia"
+      }
+    }
+  ],
+  "meta": {
+    "page": 2,
+    "per_page": 120,
+    "total_pages": 2
+  }
+}

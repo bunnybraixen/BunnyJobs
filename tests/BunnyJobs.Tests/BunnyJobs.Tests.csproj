@@ -20,4 +20,8 @@
     <ProjectReference Include="..\..\src\BunnyJobs.Api\BunnyJobs.Api.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Update="Sources/Fixtures/*.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>
