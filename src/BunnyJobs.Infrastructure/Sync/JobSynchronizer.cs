@@ -9,9 +9,9 @@ namespace BunnyJobs.Infrastructure.Sync;
 public class JobSynchronizer(BunnyJobsDbContext db, TimeProvider clock, ILogger<JobSynchronizer> logger)
 {
     /// <summary>
-    /// Si la fuente falla, registra el error y no modifica las ofertas guardadas.
+    /// Si la fuente falla, registra el error, no modifica las ofertas guardadas y devuelve <c>false</c>.
     /// </summary>
-    public async Task SyncAsync(IJobSource source, CancellationToken ct)
+    public async Task<bool> SyncAsync(IJobSource source, CancellationToken ct)
     {
         var sync = await MarkAsRunningAsync(source.Name, ct);
 
@@ -19,12 +19,14 @@ public class JobSynchronizer(BunnyJobsDbContext db, TimeProvider clock, ILogger<
         {
             await SaveOffersAsync(source, sync, ct);
             logger.LogInformation("{Source}: {Count} ofertas sincronizadas", source.Name, sync.OfferCount);
+            return true;
         }
         // Si se está apagando el Worker no es una falla de la fuente: la excepción sigue su curso.
         catch (Exception exception) when (!ct.IsCancellationRequested)
         {
             logger.LogError(exception, "{Source}: falló la sincronización", source.Name);
             await MarkAsFailedAsync(source.Name, exception.Message, ct);
+            return false;
         }
     }
 

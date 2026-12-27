@@ -91,6 +91,10 @@ cd web && npm ci && npm run dev
 
 The site runs at <http://localhost:5173>.
 
+### Online demo
+
+The guide to publish it on free plans is in [docs/demo.md](docs/demo.md) (in Spanish).
+
 ### Tests
 
 ```bash

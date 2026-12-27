@@ -15,11 +15,12 @@ public class SyncWorkerTests(PostgresFixture postgres) : IClassFixture<PostgresF
     [Fact]
     public async Task Si_una_fuente_falla_las_demas_se_sincronizan()
     {
-        await SyncAllAsync(
+        var allSucceeded = await SyncAllAsync(
             postgres.CreateDbContext,
             new FakeSource("con-falla") { Error = new HttpRequestException("Fuente caída") },
             new FakeSource("sana") { PublishedIds = ["a"] });
 
+        Assert.False(allSucceeded);
         await using var db = postgres.CreateDbContext();
         var status = await db.SourceSyncs.ToDictionaryAsync(s => s.Source, s => s.Status);
         Assert.Equal(SyncStatus.Failed, status["con-falla"]);
@@ -34,11 +35,16 @@ public class SyncWorkerTests(PostgresFixture postgres) : IClassFixture<PostgresF
             .UseNpgsql("Host=127.0.0.1;Port=1;Timeout=1")
             .Options;
 
-        // El test pasa si no se lanza ninguna excepción.
-        await SyncAllAsync(() => new BunnyJobsDbContext(options), new FakeSource("sin-base"));
+        Assert.False(await SyncAllAsync(() => new BunnyJobsDbContext(options), new FakeSource("sin-base")));
     }
 
-    private static async Task SyncAllAsync(Func<BunnyJobsDbContext> createDbContext, params IJobSource[] sources)
+    [Fact]
+    public async Task Informa_si_se_sincronizaron_todas_las_fuentes()
+    {
+        Assert.True(await SyncAllAsync(postgres.CreateDbContext, new FakeSource("completa") { PublishedIds = [] }));
+    }
+
+    private static async Task<bool> SyncAllAsync(Func<BunnyJobsDbContext> createDbContext, params IJobSource[] sources)
     {
         var services = new ServiceCollection().AddLogging();
         services.AddSingleton(TimeProvider.System);
@@ -55,6 +61,6 @@ public class SyncWorkerTests(PostgresFixture postgres) : IClassFixture<PostgresF
             Options.Create(new SyncOptions()),
             NullLogger<SyncWorker>.Instance);
 
-        await worker.SyncAllAsync(CancellationToken.None);
+        return await worker.SyncAllAsync(CancellationToken.None);
     }
 }

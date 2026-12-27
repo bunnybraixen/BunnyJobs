@@ -3,6 +3,7 @@ import { ref, watch, watchEffect } from 'vue'
 import { useRouter } from 'vue-router'
 import { ApiError, getJob, type JobDetail } from '../api'
 import JobCard from '../components/JobCard.vue'
+import LoadingMessage from '../components/LoadingMessage.vue'
 import PreferenceButtons from '../components/PreferenceButtons.vue'
 import { t } from '../i18n'
 
@@ -56,7 +57,7 @@ function goBack() {
     </button>
   </div>
 
-  <p v-else-if="!job" role="status">{{ t('loading') }}</p>
+  <p v-else-if="!job" role="status"><LoadingMessage /></p>
 
   <template v-else>
     <JobCard :job="job" detail>

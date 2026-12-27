@@ -55,6 +55,7 @@ dotnet ef migrations add NombreDelCambio -p src/BunnyJobs.Infrastructure -s src/
 - Si una fuente falla, se registra el error y las demás siguen.
 - `JobSynchronizer` sincroniza una fuente en una sola transacción; `SyncWorker`
   las recorre al iniciar y cada `Sync:Interval` (6 horas; máximo 12).
+- Demo: `docs/demo.md`. Con `Sync:RunOnce` el Worker sincroniza una vez y termina.
 - Al agregar un campo a `JobOffer`, incluirlo también en `UpdateFrom`.
 - API: `GET /api/jobs`, `GET /api/jobs/{id}` y `GET /api/sources`. Toda consulta
   de ofertas pasa por `WhereVisible`, que oculta las inactivas y las no vistas

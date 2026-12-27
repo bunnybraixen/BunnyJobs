@@ -1,0 +1,29 @@
+name: Sincronizar demo
+
+# Reemplaza al Worker permanente, que no tiene plan gratuito en Render.
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Nunca dos a la vez: el proyecto está pensado para un solo Worker.
+concurrency: sync-demo
+
+jobs:
+  sync:
+    # Las copias (forks) del repo no tienen la base de la demo.
+    if: github.repository == 'bunnybraixen/BunnyJobs'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - run: dotnet run --project src/BunnyJobs.Worker --configuration Release
+        env:
+          Sync__RunOnce: 'true'
+          ConnectionStrings__BunnyJobs: ${{ secrets.DEMO_DATABASE }}

@@ -35,6 +35,7 @@ const es = {
   'employment.Internship': 'Práctica',
 
   loading: 'Cargando…',
+  loadingSlow: 'El servidor está despertando. Puede tardar cerca de un minuto…',
   error: 'No se pudieron cargar los datos.',
   retry: 'Reintentar',
   results: '{count} ofertas',
@@ -95,6 +96,7 @@ const en: Record<MessageKey, string> = {
   'employment.Internship': 'Internship',
 
   loading: 'Loading…',
+  loadingSlow: 'The server is waking up. It can take about a minute…',
   error: 'The data could not be loaded.',
   retry: 'Try again',
   results: '{count} jobs',

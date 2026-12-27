@@ -1,0 +1,15 @@
+# API de la demo en Render. La guía completa está en docs/demo.md.
+services:
+  - type: web
+    name: bunnyjobs-api
+    runtime: docker
+    plan: free
+    region: virginia
+    healthCheckPath: /health
+    envVars:
+      # Puerto en el que escucha la imagen de ASP.NET Core.
+      - key: PORT
+        value: 8080
+      # "sync: false" hace que Render pida el valor en su sitio: el secreto no queda en Git.
+      - key: ConnectionStrings__BunnyJobs
+        sync: false

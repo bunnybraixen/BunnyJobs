@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { getJobs, type JobPage } from '../api'
 import JobCard from '../components/JobCard.vue'
 import JobFilters from '../components/JobFilters.vue'
+import LoadingMessage from '../components/LoadingMessage.vue'
 import PageNav from '../components/PageNav.vue'
 import PreferenceButtons from '../components/PreferenceButtons.vue'
 import { parseFilters, toApiParams, toQuery, type Filters } from '../filters'
@@ -68,7 +69,7 @@ const pageLink = (page: number) => ({ query: toQuery({ ...filters.value, page })
 
   <section :aria-busy="loading">
     <p class="status" role="status">
-      <template v-if="loading && !result">{{ t('loading') }}</template>
+      <LoadingMessage v-if="loading && !result" />
       <template v-else-if="result && !failed">
         <strong>{{ result.totalItems === 1 ? t('oneResult') : t('results', { count: result.totalItems }) }}</strong>
         <span v-if="result.totalPages > 1">{{ t('pageOf', { page: result.page, total: result.totalPages }) }}</span>
