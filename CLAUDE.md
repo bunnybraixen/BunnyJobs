@@ -4,20 +4,23 @@ Agregador de empleos tech: reúne ofertas de varias fuentes en un solo formato
 para buscarlas y filtrarlas. Es un proyecto de portafolio: preferir código
 simple y claro, fácil de defender en una entrevista.
 
-**Estado:** etapa 6 de 7 de la v0.1 (frontend).
+**Estado:** v0.1 completa. El roadmap está en `README.md`.
 
 ## Comandos
+
+Todo en Docker: `docker compose up -d --build` y abrir http://localhost:8080.
+
+Para desarrollar:
 
 ```bash
 cp .env.example .env                      # solo la primera vez; cambiar la clave
 set -a; source .env; set +a               # en cada terminal: .NET no lee .env por sí solo
-docker compose up -d --wait               # PostgreSQL
+docker compose up -d --wait db            # solo PostgreSQL
 dotnet tool restore                       # instala dotnet-ef
-dotnet ef database update -p src/BunnyJobs.Infrastructure -s src/BunnyJobs.Api
 dotnet build
 dotnet test                               # necesita Docker en ejecución
 dotnet run --project src/BunnyJobs.Api    # http://localhost:5176/health
-dotnet run --project src/BunnyJobs.Worker
+dotnet run --project src/BunnyJobs.Worker # aplica las migraciones y sincroniza
 
 cd web
 npm ci                                    # la primera vez
@@ -74,6 +77,8 @@ dotnet ef migrations add NombreDelCambio -p src/BunnyJobs.Infrastructure -s src/
   base en memoria de EF Core.
 - Los tests nunca llaman a APIs reales: usan JSON guardados con la estructura
   real y contenido ficticio.
+- GitHub Actions (`.github/workflows/ci.yml`) compila y prueba todo en cada push
+  a `main` y en cada pull request.
 - Nunca subir secretos: variables de entorno, documentadas en `.env.example`.
 - No hacer commit ni push sin que la persona lo pida.
 

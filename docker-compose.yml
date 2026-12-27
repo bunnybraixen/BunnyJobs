@@ -15,6 +15,38 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+    restart: unless-stopped
+
+  # Aplica las migraciones al iniciar y luego sincroniza las ofertas.
+  worker:
+    build:
+      context: .
+      target: worker
+    environment: &app-environment
+      ConnectionStrings__BunnyJobs: "Host=db;Database=${POSTGRES_DB:-bunnyjobs};Username=${POSTGRES_USER:-bunnyjobs};Password=${POSTGRES_PASSWORD}"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      target: api
+    environment: *app-environment
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # Sirve el frontend y redirige /api a la API, que no queda expuesta directamente.
+  web:
+    build: ./web
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8080}:8080"
+    depends_on:
+      - api
+    restart: unless-stopped
 
 volumes:
   db-data:
