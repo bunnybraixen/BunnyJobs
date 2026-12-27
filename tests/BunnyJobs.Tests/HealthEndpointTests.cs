@@ -1,4 +1,5 @@
 using System.Net;
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 
 namespace BunnyJobs.Tests;
@@ -10,7 +11,10 @@ public class HealthEndpointTests(WebApplicationFactory<Program> factory)
     [Fact]
     public async Task Health_responde_ok()
     {
-        var client = factory.CreateClient();
+        // /health no consulta la base, pero la API exige una cadena de conexión para arrancar.
+        var client = factory
+            .WithWebHostBuilder(host => host.UseSetting("ConnectionStrings:BunnyJobs", "Host=no-se-usa"))
+            .CreateClient();
 
         var response = await client.GetAsync("/health");
 

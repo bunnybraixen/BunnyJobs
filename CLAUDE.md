@@ -4,20 +4,29 @@ Agregador de empleos tech: reúne ofertas de varias fuentes en un solo formato
 para buscarlas y filtrarlas. Es un proyecto de portafolio: preferir código
 simple y claro, fácil de defender en una entrevista.
 
-**Estado:** etapa 1 de 7 de la v0.1 (base del proyecto).
+**Estado:** etapa 2 de 7 de la v0.1 (modelo y base de datos).
 
 ## Comandos
 
 ```bash
 cp .env.example .env                      # solo la primera vez; cambiar la clave
+set -a; source .env; set +a               # en cada terminal: .NET no lee .env por sí solo
 docker compose up -d --wait               # PostgreSQL
+dotnet tool restore                       # instala dotnet-ef
+dotnet ef database update -p src/BunnyJobs.Infrastructure -s src/BunnyJobs.Api
 dotnet build
-dotnet test
+dotnet test                               # necesita Docker en ejecución
 dotnet run --project src/BunnyJobs.Api    # http://localhost:5176/health
 dotnet run --project src/BunnyJobs.Worker
 ```
 
 Un solo test: `dotnet test --filter "FullyQualifiedName~HealthEndpointTests"`
+
+Nueva migración, después de cambiar el modelo:
+
+```bash
+dotnet ef migrations add NombreDelCambio -p src/BunnyJobs.Infrastructure -s src/BunnyJobs.Api -o Persistence/Migrations
+```
 
 ## Arquitectura
 
@@ -40,6 +49,11 @@ Un solo test: `dotnet test --filter "FullyQualifiedName~HealthEndpointTests"`
 - Código en inglés; comentarios y documentación en español.
 - La configuración común de los `.csproj` está en `Directory.Build.props`.
   Los warnings cuentan como errores.
+- Fechas en UTC (`DateTimeOffset` con offset cero); PostgreSQL rechaza otras.
+- Un dato que la fuente no informa se guarda como `null`; no se adivina.
+- Los sueldos se guardan como montos mensuales.
+- Los tests de base de datos usan PostgreSQL real con Testcontainers, no la
+  base en memoria de EF Core.
 - Los tests nunca llaman a APIs reales: usan JSON guardados con la estructura
   real y contenido ficticio.
 - Nunca subir secretos: variables de entorno, documentadas en `.env.example`.
